@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>DriveConnect Cameroun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f3f4f6;
+        margin: 0;
+        overflow: hidden; /* Prevent scroll during load */
+      }
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+    </style>
+    <script>
+      // Global Error Handler to catch "Go Live" / JSX errors
+      window.addEventListener('error', function(e) {
+        // Delay slightly to ensure it's not a minor resource warning
+        setTimeout(() => {
+            const loading = document.getElementById('loading-screen');
+            if (loading && loading.style.display !== 'none') {
+                showErrorOverlay();
+            }
+        }, 500);
+      });
+
+      function showErrorOverlay() {
+        const root = document.getElementById('root');
+        // Clear root content
+        if (root) root.innerHTML = '';
+        
+        // Create Overlay
+        const overlay = document.createElement('div');
+        overlay.style.cssText = "position:fixed;inset:0;background:white;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:'Inter', sans-serif;";
+        
+        overlay.innerHTML = `
+            <div style="background:#fee2e2; border:1px solid #fca5a5; padding:24px; rounded-xl; border-radius:12px; max-width:500px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                <svg style="width:48px;height:48px;color:#dc2626;margin:0 auto 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <h2 style="font-size:20px;font-weight:700;color:#991b1b;margin-bottom:12px;">Mode de lancement incorrect</h2>
+                <p style="color:#7f1d1d;margin-bottom:20px;line-height:1.5;">
+                    Cette application utilise <strong>React & TypeScript</strong>. Elle ne peut pas fonctionner avec l'extension "Live Server" de VS Code ou en ouvrant directement le fichier.
+                </p>
+                <div style="background:white;padding:16px;border-radius:8px;text-align:left;border:1px solid #e5e7eb;">
+                    <p style="font-weight:600;color:#374151;margin-bottom:8px;">✅ Solution :</p>
+                    <ol style="margin:0;padding-left:20px;color:#4b5563;line-height:1.6;">
+                        <li>Fermez cet onglet.</li>
+                        <li>Allez dans le dossier du projet.</li>
+                        <li>Double-cliquez sur <strong>lancer_app.bat</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+      }
+
+      // shim process.env
+      window.process = { env: { NODE_ENV: 'development', API_KEY: '' } };
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root">
+      <div id="loading-screen" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; text-align: center; color: #4b5563;">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
+        <h2 style="font-size: 1.25rem; font-weight: 600;">Lancement de DriveConnect...</h2>
+        <p style="font-size: 0.875rem; margin-top: 8px; color: #9ca3af;">Si ce message reste affiché, utilisez lancer_app.bat</p>
+      </div>
+    </div>
+    
+    <!-- Vite Entry Point -->
+    <script type="module" src="/index.tsx"></script>
+
+    <script>
+        // Check if we are stuck on loading screen after 3 seconds
+        setTimeout(() => {
+            const loading = document.getElementById('loading-screen');
+            // If loading screen is still there (meaning React didn't replace it), show error
+            if (loading && document.body.contains(loading)) {
+                // Check if port is typical Live Server port
+                if (window.location.port === "5500" || window.location.port === "5501" || window.location.protocol === 'file:') {
+                    showErrorOverlay();
+                }
+            }
+        }, 3000);
+    </script>
+  </body>
+</html>

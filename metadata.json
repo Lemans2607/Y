@@ -1,0 +1,7 @@
+{
+  "name": "DriveConnect Cameroun",
+  "description": "Le réseau social professionnel dédié aux chauffeurs au Cameroun. Connectez-vous, échangez et trouvez des opportunités.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
